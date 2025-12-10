@@ -8,32 +8,17 @@ import { Footer } from "../../widgets/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Логотип и навигация */}
-      <div className="px-10 py-7">
-        <Header />
+        <div>
+          
+        <div className="mx-[20%] mt-[50px] md:mx-[10%] sm:mx-[5%] xs:mx-0"><Header /></div>
+
         <List />
-      </div>
-      
-      <main className="flex-grow px-10">
-        {/* Секция 1 Что такое код состояния */}
-        <section id="what-is" className="mb-20 pt-20 -mt-20">
+        <div className="mx-[20%] md:mx-[10%] sm:mx-[5%] xs:mx-0 px-4">
           <StatusCode />
-        </section>
-        
-        {/* Секция 2 Какие есть статусы */}
-        <section id="statuses" className="mb-20 pt-20 -mt-20">
           <StatusCategories />
-        </section>
-        
-        {/* Секция 3 Какой твой статус сегодня */}
-        <section id="your-status" className="mb-20 pt-20 -mt-20">
           <YourStatus />
-        </section>
-      </main>
-      
-      {/* Фут */}
-      <Footer />
-    </div>
+        </div>
+       <Footer />
+</div>
   );
 }

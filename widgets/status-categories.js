@@ -8,26 +8,34 @@ const categories = [
 
 export const StatusCategories = () => {
   return (
-    <div id="statuses">
-      <h2 className="text-[64px] font-bold font-[Alexandria] text-[#C83241] mb-12">
+    <div id="statuses" className="text-white">
+
+      <h2 className="text-[40px] font-bold font-[Arsenal] mb-[50px]">
         Какие есть статусы?
       </h2>
-      
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+
+      <div className="flex flex-col gap-[40px]">
+
         {categories.map((cat, index) => (
-          <div 
-            key={index}
-            className="bg-gradient-to-b from-[#222222] to-[#333333] rounded-[50px] p-6 text-center min-h-[200px] flex flex-col justify-center items-center border-2 border-transparent hover:border-[#C83241] transition-all"
-          >
-            <div className="text-[48px] font-bold font-[Alexandria] text-white mb-2">
-              {cat.range}
+          <div key={index}>
+
+            <div className="flex items-center gap-20">
+              
+              <div className="px-[25px] py-[20px] bg-[#C83241] rounded-[12px] text-[48px] font-bold font-[Arsenal]">
+                {cat.range}
+              </div>
+
+              <div className="text-[48px] tracking-[2px] font-[Arsenal] font-thin">
+                {cat.title}
+              </div>
             </div>
-            <div className="text-[24px] font-[Inter] font-bold text-[#C83241]">
-              {cat.title}
-            </div>
+
+            <div className="w-full h-[2px] bg-[#3A3A3A] mt-6"></div>
+
           </div>
         ))}
+
       </div>
     </div>
   );
-}
+};
