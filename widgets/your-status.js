@@ -4,75 +4,48 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 
 const statusOptions = [
-  { code: 200, name: "OK", image: "/cats/200.png" },
-  { code: 201, name: "Created", image: "/cats/201.png" },
-  { code: 202, name: "Accepted", image: "/cats/202.png" },
-  { code: 204, name: "No Content", image: "/cats/204.png" },
-  { code: 301, name: "Moved", image: "/cats/301.png" },
-  { code: 302, name: "Found", image: "/cats/302.png" },
-  { code: 304, name: "Not Modified", image: "/cats/304.png" },
-  { code: 400, name: "Bad Request", image: "/cats/400.png" },
-  { code: 401, name: "Unauthorized", image: "/cats/401.png" },
-  { code: 403, name: "Forbidden", image: "/cats/403.png" },
-  { code: 404, name: "Not Found", image: "/cats/404.png" },
-  { code: 405, name: "Not Allowed", image: "/cats/405.png" },
-  { code: 406, name: "Not Acceptable", image: "/cats/406.png" },
-  { code: 408, name: "Timeout", image: "/cats/408.png" },
-  { code: 409, name: "Conflict", image: "/cats/409.png" },
-  { code: 410, name: "Gone", image: "/cats/410.png" },
-  { code: 413, name: "Too Large", image: "/cats/413.png" },
-  { code: 414, name: "URI Too Long", image: "/cats/414.png" },
-  { code: 415, name: "Unsupported Media", image: "/cats/415.png" },
-  { code: 418, name: "I'm a teapot", image: "/cats/418.png" },
-  { code: 422, name: "Unprocessable", image: "/cats/422.png" },
-  { code: 425, name: "Too Early", image: "/cats/425.png" },
-  { code: 429, name: "Too Many", image: "/cats/429.png" },
-  { code: 451, name: "Unavailable", image: "/cats/451.png" },
-  { code: 500, name: "Error", image: "/cats/500.png" },
-  { code: 502, name: "Bad Gateway", image: "/cats/502.png" },
-  { code: 503, name: "Unavailable", image: "/cats/503.png" },
-  { code: 504, name: "Gateway Timeout", image: "/cats/504.png" },
-  { code: 507, name: "Insufficient Storage", image: "/cats/507.png" },
-  { code: 511, name: "Network Auth Required", image: "/cats/511.png" },
+  { code: 200, name: "OK", image: "https://http.cat/200" },
+  { code: 201, name: "Created", image: "https://http.cat/201" },
+  { code: 202, name: "Accepted", image: "https://http.cat/202" },
+  { code: 204, name: "No Content", image: "https://http.cat/204" },
+  { code: 301, name: "Moved", image: "https://http.cat/301" },
+  { code: 302, name: "Found", image: "https://http.cat/302" },
+  { code: 304, name: "Not Modified", image: "https://http.cat/304" },
+  { code: 400, name: "Bad Request", image: "https://http.cat/400" },
+  { code: 401, name: "Unauthorized", image: "https://http.cat/401" },
+  { code: 403, name: "Forbidden", image: "https://http.cat/403" },
+  { code: 404, name: "Not Found", image: "https://http.cat/404" },
+  { code: 405, name: "Not Allowed", image: "https://http.cat/405" },
+  { code: 406, name: "Not Acceptable", image: "https://http.cat/406" },
+  { code: 408, name: "Timeout", image: "https://http.cat/408" },
+  { code: 409, name: "Conflict", image: "https://http.cat/409" },
+  { code: 410, name: "Gone", image: "https://http.cat/410" },
+  { code: 413, name: "Too Large", image: "https://http.cat/413" },
+  { code: 414, name: "URI Too Long", image: "https://http.cat/414" },
+  { code: 415, name: "Unsupported Media", image: "https://http.cat/415" },
+  { code: 418, name: "I'm a teapot", image: "https://http.cat/418" },
+  { code: 422, name: "Unprocessable", image: "https://http.cat/422" },
+  { code: 425, name: "Too Early", image: "https://http.cat/425" },
+  { code: 429, name: "Too Many", image: "https://http.cat/429" },
+  { code: 451, name: "Unavailable", image: "https://http.cat/451" },
+  { code: 500, name: "Error", image: "https://http.cat/500" },
+  { code: 502, name: "Bad Gateway", image: "https://http.cat/502" },
+  { code: 503, name: "Unavailable", image: "https://http.cat/503" },
+  { code: 504, name: "Gateway Timeout", image: "https://http.cat/504" },
+  { code: 507, name: "Insufficient Storage", image: "https://http.cat/507" },
+  { code: 511, name: "Network Auth Required", image: "https://http.cat/511" },
 ];
 
-const availableStatusOptions = [
- { code: 200, name: "OK", image: "/cats/200.png" },
-  { code: 201, name: "Created", image: "/cats/201.png" },
-  { code: 202, name: "Accepted", image: "/cats/202.png" },
-  { code: 204, name: "No Content", image: "/cats/204.png" },
-  { code: 301, name: "Moved", image: "/cats/301.png" },
-  { code: 302, name: "Found", image: "/cats/302.png" },
-  { code: 304, name: "Not Modified", image: "/cats/304.png" },
-  { code: 400, name: "Bad Request", image: "/cats/400.png" },
-  { code: 401, name: "Unauthorized", image: "/cats/401.png" },
-  { code: 403, name: "Forbidden", image: "/cats/403.png" },
-  { code: 404, name: "Not Found", image: "/cats/404.png" },
-  { code: 405, name: "Not Allowed", image: "/cats/405.png" },
-  { code: 406, name: "Not Acceptable", image: "/cats/406.png" },
-  { code: 408, name: "Timeout", image: "/cats/408.png" },
-  { code: 409, name: "Conflict", image: "/cats/409.png" },
-  { code: 410, name: "Gone", image: "/cats/410.png" },
-  { code: 413, name: "Too Large", image: "/cats/413.png" },
-  { code: 414, name: "URI Too Long", image: "/cats/414.png" },
-  { code: 415, name: "Unsupported Media", image: "/cats/415.png" },
-  { code: 418, name: "I'm a teapot", image: "/cats/418.png" },
-  { code: 422, name: "Unprocessable", image: "/cats/422.png" },
-  { code: 425, name: "Too Early", image: "/cats/425.png" },
-  { code: 429, name: "Too Many", image: "/cats/429.png" },
-  { code: 451, name: "Unavailable", image: "/cats/451.png" },
-  { code: 500, name: "Error", image: "/cats/500.png" },
-  { code: 502, name: "Bad Gateway", image: "/cats/502.png" },
-  { code: 503, name: "Unavailable", image: "/cats/503.png" },
-  { code: 504, name: "Gateway Timeout", image: "/cats/504.png" },
-  { code: 507, name: "Insufficient Storage", image: "/cats/507.png" },
-  { code: 511, name: "Network Auth Required", image: "/cats/511.png" },
+const basicStatusOptions = [
+  { code: 200, name: "OK", image: "https://http.cat/200" },
+  { code: 301, name: "Moved", image: "https://http.cat/301" },
+  { code: 404, name: "Not Found", image: "https://http.cat/404" },
+  { code: 418, name: "I'm a teapot", image: "https://http.cat/418" },
+  { code: 429, name: "Too Many", image: "https://http.cat/429" },
+  { code: 500, name: "Error", image: "https://http.cat/500" },
+  { code: 502, name: "Bad Gateway", image: "https://http.cat/502" },
+  { code: 503, name: "Unavailable", image: "https://http.cat/503" },
 ];
-
-
-const basicStatusOptions = availableStatusOptions.length > 0 
-  ? availableStatusOptions 
-  : [{ code: 200, name: "OK", image: "/cats/200.png" }];
 
 const statusDescriptions = {
   200: "У тебя всё отлично! День пройдёт продуктивно.",
@@ -113,9 +86,10 @@ export const YourStatus = () => {
   const [showStatus, setShowStatus] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [isClient, setIsClient] = useState(false);
+  
   useEffect(() => {
     setIsClient(true);
-    const initialStatus = basicStatusOptions[0]; 
+    const initialStatus = basicStatusOptions[2]; 
     setCurrentStatus(initialStatus);
     setShowStatus(true);
   }, []);
@@ -132,7 +106,6 @@ export const YourStatus = () => {
       const newStatus = basicStatusOptions[randomIndex];
       setCurrentStatus(newStatus);
       
-
       const img = new window.Image();
       img.onload = () => {
         setTimeout(() => {
@@ -160,8 +133,7 @@ export const YourStatus = () => {
           </div>
           <div className="flex-1 max-w-xl">
             <div className="h-[200px] flex items-center justify-center">
-              <div className="text-center">
-              </div>
+              <div className="text-center"></div>
             </div>
           </div>
         </div>
@@ -207,22 +179,23 @@ export const YourStatus = () => {
                       className={`object-cover ${imageLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500`}
                       sizes="360px"
                       onLoadingComplete={() => setImageLoaded(true)}
-                      priority={currentStatus.code === 200}
+                      unoptimized 
+                      onError={(e) => {
+                        console.error("Error loading image:", e);
+                        setImageLoaded(true); 
+                      }}
                     />
                   </div>
                 ) : (
-                  // Начальное состояние - "?"
                   <div className="text-[160px] font-bold text-white">?</div>
                 )}
               </div>
             </div>
             
-            {/* Декоративные элементы */}
             <div className="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-[#C83241]/10 blur-xl"></div>
             <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#C83241]/10 blur-xl"></div>
           </div>
           
-          {/* Индикатор вращения */}
           {isSpinning && (
             <div className="mt-6 text-center">
               <div className="inline-flex items-center gap-3 bg-[#C83241]/20 px-5 py-2 rounded-full border border-[#C83241]/30">
@@ -236,12 +209,9 @@ export const YourStatus = () => {
           )}
         </div>
         
-        {/* ПРАВАЯ ЧАСТЬ - ТЕКСТ С НОМЕРОМ СТАТУСА И КНОПКА */}
         <div className="flex-1 max-w-xl">
           {showStatus && currentStatus ? (
-            // После остановки - показываем результат
             <>
-              {/* Заголовок с номером статуса */}
               <h3 className="text-[48px] font-bold font-[Alexandria] text-white mb-6">
                 Твой статус сегодня {currentStatus.code}!
               </h3>
@@ -268,97 +238,90 @@ export const YourStatus = () => {
             </>
           ) : (
             <div className="h-[200px] flex items-center justify-center">
-              <div className="text-center">
-              </div>
+              <div className="text-center"></div>
             </div>
           )}
           
           <div className="mt-10 text-center">
             <Button 
               func={handleSpin} 
-              disabled={isSpinning || basicStatusOptions.length === 0}
+              disabled={isSpinning}
             >
               <span className="text-[28px] font-bold flex items-center justify-center gap-3">
-                {basicStatusOptions.length === 0 ? (
-                  "Нет картинок"
-                ) : isSpinning ? (
+                {isSpinning ? (
                   <>
                     <span className="animate-spin">⟳</span>
                     Додеп...
                   </>
                 ) : (
-                  <>
-                    Крутить!
-                  </>
+                  "Крутить!"
                 )}
               </span>
             </Button>
-
           </div>
         </div>
       </div>
       
-      {basicStatusOptions.length > 0 && (
-        <div className="mt-24 pt-12 border-t border-[#C83241]/20">
-          <div className="text-center mb-10">
-            <h4 className="text-[36px] font-bold font-[Alexandria] text-white mb-3">
-              Коллекция HTTP котов
-            </h4>
-            <p className="text-[22px] font-[Arsenal] text-gray-400">
-              {basicStatusOptions.length} уникальных HTTP котов
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {basicStatusOptions.map((status, index) => (
-              <div 
-                key={index}
-                className={`
-                  relative aspect-square rounded-2xl overflow-hidden
-                  border-2 transition-all duration-300 cursor-pointer
-                  group hover:scale-105 hover:z-10
-                  ${currentStatus?.code === status.code && showStatus
-                    ? 'border-[#C83241] scale-110 shadow-2xl z-20'
-                    : 'border-transparent hover:border-[#C83241]/50'
-                  }
-                `}
-                onClick={() => {
-                  setCurrentStatus(status);
-                  setShowStatus(true);
-                  setImageLoaded(false);
-                }}
-                title={`HTTP ${status.code} - ${status.name}`}
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 z-10"></div>
-                <Image
-                  src={status.image}
-                  alt={`HTTP ${status.code}`}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                />
-                <div className="absolute bottom-2 left-0 right-0 z-20 text-center">
-                  <div className="text-[20px] font-bold font-[Alexandria] text-white bg-black/50 px-2 py-1 inline-block rounded-md">
-                    {status.code}
-                  </div>
-                </div>
-                
-                {currentStatus?.code === status.code && showStatus && (
-                  <div className="absolute top-2 right-2 z-30">
-                    <div className="w-5 h-5 rounded-full bg-[#C83241] animate-pulse border-2 border-white"></div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          <div className="text-center mt-8">
-            <p className="text-gray-500 font-[Arsenal] text-lg">
-              Кликни на любого кота чтобы увидеть его подробнее
-            </p>
-          </div>
+      <div className="mt-24 pt-12 border-t border-[#C83241]/20">
+        <div className="text-center mb-10">
+          <h4 className="text-[36px] font-bold font-[Alexandria] text-white mb-3">
+            Коллекция HTTP котов
+          </h4>
+          <p className="text-[22px] font-[Arsenal] text-gray-400">
+            {basicStatusOptions.length} уникальных HTTP котов
+          </p>
         </div>
-      )}
+        
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {basicStatusOptions.map((status, index) => (
+            <div 
+              key={index}
+              className={`
+                relative aspect-square rounded-2xl overflow-hidden
+                border-2 transition-all duration-300 cursor-pointer
+                group hover:scale-105 hover:z-10
+                ${currentStatus?.code === status.code && showStatus
+                  ? 'border-[#C83241] scale-110 shadow-2xl z-20'
+                  : 'border-transparent hover:border-[#C83241]/50'
+                }
+              `}
+              onClick={() => {
+                setCurrentStatus(status);
+                setShowStatus(true);
+                setImageLoaded(false);
+              }}
+              title={`HTTP ${status.code} - ${status.name}`}
+            >
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 z-10"></div>
+              <Image
+                src={status.image}
+                alt={`HTTP ${status.code}`}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-300"
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 16vw"
+                unoptimized 
+              />
+              <div className="absolute bottom-2 left-0 right-0 z-20 text-center">
+                <div className="text-[20px] font-bold font-[Alexandria] text-white bg-black/50 px-2 py-1 inline-block rounded-md">
+                  {status.code}
+                </div>
+              </div>
+              
+              {currentStatus?.code === status.code && showStatus && (
+                <div className="absolute top-2 right-2 z-30">
+                  <div className="w-5 h-5 rounded-full bg-[#C83241] animate-pulse border-2 border-white"></div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        
+        <div className="text-center mt-8">
+          <p className="text-gray-500 font-[Arsenal] text-lg">
+            Кликни на любого кота чтобы увидеть его подробнее
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
