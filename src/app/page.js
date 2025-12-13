@@ -5,6 +5,7 @@ import { StatusCode } from "../../widgets/status-code";
 import { StatusCategories } from "../../widgets/status-categories";
 import { YourStatus } from "../../widgets/your-status";
 import { Footer } from "../../widgets/footer";
+import { Gallery } from "../../widgets/gallery";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
           <StatusCode />
           <StatusCategories />
           <YourStatus />
+		  <Gallery />
         </div>
        <Footer />
 </div>

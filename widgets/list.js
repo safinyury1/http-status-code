@@ -4,6 +4,7 @@ const links = [
   { id: "what-is", text: "Что такое код состояния?" },
   { id: "statuses", text: "Какие есть статусы?" },
   { id: "your-status", text: "Какой ты сегодня статус?" },
+  { id: "gallery", text: "Галерея" },
 ];
 
 export const List = () => {

@@ -1,9 +1,9 @@
 export const StatusCode = () => {
   return (
 
-    <div className="flex flex-col md:flex-row p-4 md:p-10 items-center" id="what-is">
+    <div className="flex flex-col  md:flex-row mb-[20px] md:items-center" id="what-is">
 
-      <div className="w-full md:w-1/2 p-4 md:p-10 bg-gradient-to-l from-[#222] to-[#c83241]">
+      <div className="w-full md:w-1/2 md:p-10 bg-gradient-to-l from-[#222] to-[#c83241]">
 
         <p className="font-[Arsenal] font-thin text-base md:text-xl lg:text-2xl text-justify">
 
