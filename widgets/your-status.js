@@ -322,7 +322,7 @@ export const YourStatus = () => {
         )}
 
         <Button func={handleSpin} disabled={isRolling}>
-          {isRolling ? "Определяем статус…" : "Определить статус"}
+          {isRolling ? "Ставки приняты." : "Додепнуть котов"}
         </Button>
       </div>
 
