@@ -92,19 +92,16 @@ export const Gallery = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-4" id="gallery"> 
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen py-12 px-4 text-center" id="gallery"> 
+      <div className="mx-auto">
         
-        <h2 className="text-[40px] font-bold font-[Arsenal] mb-[50px]">
+        <h2 className="text-[40px] font-bold font-[Arsenal] my-[50px]">
         	Галерея HTTP Котов
       	</h2>
 
-
-        {/* Проходим по всем категориям */}
         {Object.entries(categories).map(([categoryName, cats]) => (
           <div key={categoryName} className="mb-20 last:mb-0">
             
-            {/* Название категории */}
             <div className="mb-8">
               <h2 className="text-[40px] font-bold font-[Arsenal] text-[#C83241] mb-3">
                 {categoryName}
@@ -112,14 +109,12 @@ export const Gallery = () => {
               <div className="h-1.5 w-32 bg-gradient-to-r"></div>
             </div>
 
-            {/* Сетка котов в категории */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 gap-8">
               {cats.map((cat, index) => (
                 <div 
                   key={index}
                   className="bg-gradient-to-b from-[#1a1a1a] to-[#2a2a2a] rounded-2xl overflow-hidden border-2 border-[#C83241] transition-colors duration-300 hover:shadow-[#C83241]/20"
                 >
-                  {/* Картинка кота */}
                   <div className="relative h-64">
                     <Image
                       src={cat.image}
@@ -131,7 +126,7 @@ export const Gallery = () => {
                     />
                   </div>
                   
-                  {/* Информация под картинкой */}
+				  
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
                       <div className="text-[#C83241] text-[36px] font-bold font-[Arsenal] leading-none">

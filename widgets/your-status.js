@@ -84,7 +84,6 @@ const basicStatusOptions = [
   { code: 599, name: "Network connect timeout error", image: "https://http.cat/599" },
 ];
 
-// Обновил название объекта с additionalStatusDescriptions на statusDescriptions
 const statusDescriptions = {
   100: "Продолжай, я слушаю! Ты на правильном пути.",
   101: "Переключаюсь на новый протокол. Готов к изменениям!",
@@ -166,191 +165,194 @@ const statusDescriptions = {
   599: "Таймаут подключения сети. Нет связи с миром.",
 };
 
+const VISIBLE_SLOTS = 5;
+const BASE_INTERVAL = 120;
+
 export const YourStatus = () => {
-  const [isSpinning, setIsSpinning] = useState(false);
+  const [slots, setSlots] = useState([]);
   const [currentStatus, setCurrentStatus] = useState(null);
-  const [showStatus, setShowStatus] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-  
+  const [isRolling, setIsRolling] = useState(false);
+  const [bounce, setBounce] = useState(false);
+  const [confetti, setConfetti] = useState(false);
+
   useEffect(() => {
-    setIsClient(true);
-    const initialStatus = basicStatusOptions[4]; // 200 OK как начальный статус
-    setCurrentStatus(initialStatus);
-    setShowStatus(true);
+    setSlots(
+      Array.from({ length: VISIBLE_SLOTS }, () =>
+        basicStatusOptions[Math.floor(Math.random() * basicStatusOptions.length)]
+      )
+    );
   }, []);
 
   const handleSpin = () => {
-    if (isSpinning || !isClient || basicStatusOptions.length === 0) return;
-    
-    setIsSpinning(true);
-    setShowStatus(false);
-    setImageLoaded(false);
-    
-    setTimeout(() => {
-      const randomIndex = Math.floor(Math.random() * basicStatusOptions.length);
-      const newStatus = basicStatusOptions[randomIndex];
-      setCurrentStatus(newStatus);
-      
-      const img = new window.Image();
-      img.onload = () => {
-        setTimeout(() => {
-          setIsSpinning(false);
-          setShowStatus(true);
-          setImageLoaded(true);
-        }, 200);
-      };
-      img.src = newStatus.image;
-      
-    }, 1800); 
+    if (isRolling) return;
+
+    setIsRolling(true);
+    setCurrentStatus(null);
+    setBounce(false);
+    setConfetti(false);
+
+    let tick = 0;
+    const maxTicks = 30 + Math.floor(Math.random() * 10);
+    let intervalTime = BASE_INTERVAL;
+
+    const spin = () => {
+      tick++;
+
+      setSlots(prev => [
+        basicStatusOptions[Math.floor(Math.random() * basicStatusOptions.length)],
+        ...prev.slice(0, VISIBLE_SLOTS - 1),
+      ]);
+
+      if (tick > maxTicks * 0.6) intervalTime += 35;
+
+      if (tick >= maxTicks) {
+        const final =
+          basicStatusOptions[Math.floor(Math.random() * basicStatusOptions.length)];
+
+        setSlots(prev => {
+          const copy = [...prev];
+          copy[2] = final;
+          return copy;
+        });
+
+        setCurrentStatus(final);
+        setIsRolling(false);
+
+        setBounce(true);
+        setConfetti(true);
+
+        setTimeout(() => setBounce(false), 600);
+        setTimeout(() => setConfetti(false), 2200);
+        return;
+      }
+
+      setTimeout(spin, intervalTime);
+    };
+
+    spin();
   };
 
-  if (!isClient) {
-    return (
-      <div id="your-status">
-
-
-		<h2 className="text-[40px] font-bold font-[Arsenal] mb-[50px]">
-        	Какой твой статус сегодня? Додепни кота сегодня!
-      	</h2>
-          
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-          <div className="relative">
-            <div className="w-[360px] h-[360px] rounded-full border-[16px] border-[#C83241] flex items-center justify-center bg-gradient-to-b from-[#222222] to-[#111111]">
-              <div className="text-[140px] font-bold text-white">?</div>
-            </div>
-          </div>
-          <div className="flex-1 max-w-xl">
-            <div className="h-[200px] flex items-center justify-center">
-              <div className="text-center"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div id="your-status" className="mt-[50px]" suppressHydrationWarning>
-      <h2 className="text-[40px] font-bold font-[Arsenal] mb-[50px]">
-        	Какой твой статус сегодня? Додепни кота сегодня!
-      	</h2>
-      
-      <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-        <div className="relative">
-          <div className="relative">
-            <div className={`
-              w-[360px] h-[360px] rounded-full 
-              ${isSpinning 
-                ? 'animate-spin-fast border-[#C83241]' 
-                : 'border-[#C83241]'
-              }
-              border-[16px] 
-              flex items-center justify-center
-              bg-gradient-to-b from-[#222222] to-[#111111]
-              shadow-2xl overflow-hidden
-            `}>
-              
-              <div className="relative w-full h-full flex items-center justify-center">
-                {isSpinning ? (
-                  <div className="text-[160px] font-bold text-white animate-pulse">?</div>
-                ) : showStatus && currentStatus ? (
-                  <div className="relative w-full h-full">
-                    {!imageLoaded && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-[80px] font-bold text-white animate-pulse">...</div>
-                      </div>
-                    )}
+    <>
+      {confetti && (
+        <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
+          {Array.from({ length: 120 }).map((_, i) => (
+            <span
+              key={i}
+              className="absolute top-[-20px] w-2 h-5 animate-confetti"
+              style={{
+                left: `${Math.random() * 100}%`,
+                backgroundColor: `hsl(${Math.random() * 360}, 85%, 60%)`,
+                animationDelay: `${Math.random() * 0.6}s`,
+                transform: `rotate(${Math.random() * 360}deg)`,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+
+      <div className="mt-20 text-center text-white font-[Arsenal]" id="your-status">
+
+        <h2 className="text-[40px] font-bold mb-[50px]">
+          Какой твой статус сегодня? Додепни кота сегодня!
+        </h2>
+	  
+        <div className="relative mb-20">
+          <div className="flex justify-center gap-16 items-end">
+            {slots.map((slot, index) => {
+              const isCenter = index === 2;
+              const isNear = index === 1 || index === 3;
+
+              return (
+                <div
+                  key={index}
+                  className={`
+                    relative rounded-3xl border-2 bg-black overflow-hidden
+                    transition-all duration-500 ease-out
+                    ${isCenter ? "z-20" : "z-10"}
+                    ${
+                      isCenter
+                        ? `w-[520px] h-[560px] border-red-500
+                           ${bounce ? "animate-bounce-center" : ""}`
+                        : isNear
+                        ? "w-[360px] h-[400px] border-gray-500 opacity-55"
+                        : "w-[360px] h-[400px] border-gray-700 opacity-30"
+                    }
+                  `}
+                >
+                  <div
+                    className={`relative w-full ${
+                      isCenter ? "h-[430px]" : "h-[300px]"
+                    }`}
+                  >
                     <Image
-                      src={currentStatus.image}
-                      alt={`HTTP ${currentStatus.code} ${currentStatus.name}`}
+                      src={slot.image}
+                      alt={`HTTP ${slot.code}`}
                       fill
-                      className={`object-cover ${imageLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500`}
-                      sizes="360px"
-                      onLoadingComplete={() => setImageLoaded(true)}
-                      unoptimized 
-                      onError={(e) => {
-                        console.error("Error loading image:", e);
-                        setImageLoaded(true); 
-                      }}
+                      className="object-cover"
+                      unoptimized
                     />
                   </div>
-                ) : (
-                  <div className="text-[160px] font-bold text-white">?</div>
-                )}
-              </div>
-            </div>
-            
-            <div className="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-[#C83241]/10 blur-xl"></div>
-            <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-[#C83241]/10 blur-xl"></div>
-          </div>
-          
-          {isSpinning && (
-            <div className="mt-6 text-center">
-              <div className="inline-flex items-center gap-3 bg-[#C83241]/20 px-5 py-2 rounded-full border border-[#C83241]/30">
-                <div className="flex space-x-1">
-                  <div className="w-2 h-2 bg-[#C83241] rounded-full animate-bounce" style={{animationDelay: '0ms'}}></div>
-                  <div className="w-2 h-2 bg-[#C83241] rounded-full animate-bounce" style={{animationDelay: '150ms'}}></div>
-                  <div className="w-2 h-2 bg-[#C83241] rounded-full animate-bounce" style={{animationDelay: '300ms'}}></div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-        
-        <div className="flex-1 max-w-xl">
-          {showStatus && currentStatus ? (
-            <>
-              <h3 className="text-[48px] font-bold font-[Alexandria] text-white mb-6">
-                Твой статус сегодня {currentStatus.code}!
-              </h3>
-              
-              <div className="space-y-6">
-                <div className="bg-gradient-to-r from-[#1a1a1a] to-[#2a2a2a] rounded-[30px] p-8 border-2 border-[#C83241]/40 shadow-xl">
-                  <p className="text-[28px] font-[Arsenal] text-white leading-relaxed">
-                    {statusDescriptions[currentStatus.code] || "У этого статуса есть своя уникальная история!"}
-                  </p>
-                </div>
-                
-                <div className="flex flex-col items-center gap-4">
-                  <div className="text-center">
-                    <div className="text-[#C83241] text-[32px] font-bold font-[Alexandria]">
-                      HTTP {currentStatus.code}
-                    </div>
-                    <div className="text-white text-[24px] font-[Inter] font-bold">
-                      {currentStatus.name}
-                    </div>
+
+                  <div
+                    className={`py-4 font-bold ${
+                      isCenter ? "text-4xl" : "text-3xl"
+                    }`}
+                  >
+                    {slot.code}
                   </div>
-                  <div className="w-full h-px bg-gradient-to-r from-transparent via-[#C83241] to-transparent"></div>
                 </div>
-              </div>
-            </>
-          ) : (
-            <div className="h-[200px] flex items-center justify-center">
-              <div className="text-center"></div>
-            </div>
-          )}
-          
-          <div className="mt-10 text-center">
-            <Button 
-              func={handleSpin} 
-              disabled={isSpinning}
-            >
-              <span className="text-[28px] font-bold flex items-center justify-center gap-3">
-                {isSpinning ? (
-                  <>
-                    <span className="animate-spin">⟳</span>
-                    Додеп...
-                  </>
-                ) : (
-                  "Крутить!"
-                )}
-              </span>
-            </Button>
+              );
+            })}
           </div>
         </div>
+
+
+        {currentStatus && !isRolling && (
+          <div className="mb-12 space-y-4">
+            <div className="text-5xl font-bold">
+              HTTP {currentStatus.code}
+            </div>
+            <div className="text-3xl opacity-80 max-w-xl mx-auto">
+              {statusDescriptions[currentStatus.code] ||
+                "Этот статус сегодня про тебя."}
+            </div>
+          </div>
+        )}
+
+        <Button func={handleSpin} disabled={isRolling}>
+          {isRolling ? "Определяем статус…" : "Определить статус"}
+        </Button>
       </div>
-      </div>
+
+      <style jsx>{`
+        @keyframes bounceCenter {
+          0% { transform: translateY(0) scale(1); }
+          35% { transform: translateY(-28px) scale(1.08); }
+          70% { transform: translateY(0) scale(1); }
+          100% { transform: translateY(-6px) scale(1.03); }
+        }
+
+        .animate-bounce-center {
+          animation: bounceCenter 0.6s ease-out;
+        }
+
+        @keyframes confettiFall {
+          0% {
+            transform: translateY(-30px) rotate(0deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(110vh) rotate(720deg);
+            opacity: 0;
+          }
+        }
+
+        .animate-confetti {
+          animation: confettiFall 2.2s cubic-bezier(.2,.6,.3,1) forwards;
+        }
+      `}</style>
+    </>
   );
-}
+};

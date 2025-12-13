@@ -6,7 +6,7 @@ export const Button = ({ children, func, disabled = false }) => {
       onClick={func}
       disabled={disabled}
       className={`
-        bg-gradient-to-r from-[#C83241] to-[#FF6B6B] 
+         bg-[#C83241]
         ${disabled 
           ? 'opacity-50 cursor-not-allowed' 
           : 'hover:from-[#B02A37] hover:to-[#E55A5A] transform hover:scale-105 active:scale-95 hover:shadow-xl'

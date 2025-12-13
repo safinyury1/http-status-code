@@ -8,7 +8,7 @@ const categories = [
 
 export const StatusCategories = () => {
   return (
-    <div id="statuses" className="text-white">
+    <div id="statuses" className="text-white text-center">
 
       <h2 className="text-[40px] font-bold font-[Arsenal] mb-[50px]">
         Какие есть статусы?
